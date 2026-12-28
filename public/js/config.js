@@ -1,0 +1,62 @@
+/* ============================================================
+   NEXTSKILL.PH: SITE SETTINGS
+   This is the one file to edit for dates, links and switches.
+   Everything here is PUBLIC. Never put API keys or tokens in it.
+   Monthly folders live in js/challenges.js
+   ============================================================ */
+window.NEXTSKILL_CONFIG = {
+
+  /* true  = shows the small "Preview mode" panel and lets you demo the form
+     false = live site. Set this to false before you launch. */
+  previewMode: false,
+
+  /* ---------- Launch ---------- */
+  // Date and time with the Philippine offset (+08:00). Only the DATE is final.
+  launchAt: "2027-01-05T09:00:00+08:00",
+  // Shown when the countdown ends but January is not marked "available" yet.
+  launchUpdateMessage: "It's launch day. January is getting its final touches, so check back shortly.",
+
+  /* ---------- Registration ---------- */
+  // Kit (kit.com). The number of the form that collects sign-ups: "NextSkill 2027 Registration".
+  // It is public by design, not a password. Empty = the live form says registration isn't open yet.
+  kitFormId: "10395001",
+  // Keep the same as Kit: Form > Settings > Confirmation email.
+  // true  = people must tap a button in Kit's email before they're on the list
+  // false = "Auto-confirm new subscribers" is ticked in Kit
+  confirmEmailRequired: true,
+  // Only if you move to your own backend later (GoHighLevel, see docs). When filled in, it replaces Kit.
+  registrationEndpoint: "",
+  registrationSource: "nextskill-2027-landing",
+  // Where people go after the backend ACCEPTS the registration.
+  confirmationUrl: "welcome.html",
+  // Set to true only once your welcome email automation is switched on.
+  welcomeEmailActive: false,
+
+  /* ---------- Links (empty = hidden on the page) ---------- */
+  siteUrl: "https://nextskillph.com",
+  privacyPolicyUrl: "privacy.html",
+  termsUrl: "",
+  contactUrl: "",            // a page, or "mailto:you@yourdomain.com"
+  portfolioUrl: "",          // shows "Explore my work" in the About section
+  socialLinks: [
+    // { label: "Instagram", url: "https://..." },
+  ],
+
+  /* ---------- Founder ---------- */
+  // Your photo on the passport page. Square works best, about 1000 x 1000px.
+  founderPhoto: "assets/najmah.webp",
+  founderPhotoAlt: "Najmah, founder of NextSkill.ph",
+
+  /* ---------- Switches ---------- */
+  ticketIntroEnabled: true, // the boarding pass people see first, once per visit. false opens the page directly
+  certificateFaqEnabled: true, // false removes the certificate question
+  lateJoinCardEnabled: false, // true shows "Joining halfway through the year?" under the challenge board. Turn on once January has launched.
+
+  /* ---------- Sharing ---------- */
+  shareMessage: "I'm joining NextSkill 2027, a free year-long AI & Tech Build Challenge where we'll discover new skills and build practical projects every month.\n\nCome build with me!",
+  calendar: {
+    title: "NextSkill 2027: January unlocks",
+    description: "The first NextSkill 2027 challenge unlocks today.",
+    durationMinutes: 30
+  }
+};
