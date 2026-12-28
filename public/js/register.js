@@ -103,6 +103,6 @@
     NS.store.set("ns_name", form.elements.first_name.value.trim().slice(0, 40)); form.reset();
     if (NS.store.set("ns_registered", "yes")) { location.href = C.confirmationUrl; return; }
     var d = document.querySelector("[data-done]"), h = document.createElement("h3"), p = document.createElement("p"); // browser storage is blocked: confirm right here
-    h.textContent = C.confirmEmailRequired && !C.registrationEndpoint ? "You're almost on board!" : "You're officially on board!"; p.textContent = (C.confirmEmailRequired && !C.registrationEndpoint ? "Now check your email and confirm your spot. " : "Your registration is complete. ") + "Our first challenge unlocks in January 2027."; d.append(h, p); form.hidden = true; d.hidden = false; d.focus();
+    h.textContent = "You're officially on board!"; p.textContent = (C.confirmEmailRequired && !C.registrationEndpoint ? "Now check your email and confirm your spot. " : "Your registration is complete. ") + "Our first challenge unlocks in January 2027."; d.append(h, p); form.hidden = true; d.hidden = false; d.focus();
   }
 })();

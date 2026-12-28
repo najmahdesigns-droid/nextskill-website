@@ -7,10 +7,9 @@
   $("[data-unconfirmed]").hidden = true; $("[data-preview-banner]").hidden = !preview;
   var name = (NS.store.get("ns_name") || "").trim(); if (name) $("[data-name]").textContent = ", " + name;
   if (C.confirmEmailRequired && !C.registrationEndpoint) {
-    // Kit sends the confirmation email first. Nobody is "officially on board" until they click it.
-    $("[data-w-conf]").hidden = false; $("[data-w-eye]").textContent = "One last step before takeoff"; $("[data-w-h1]").textContent = "You're almost on board!";
-    $("[data-w-lead]").innerHTML = "Once you confirm, you're officially one of our <strong>Founding Beta Members</strong>,";
-    if (C.welcomeEmailActive) $("[data-w-after]").textContent = "Your welcome email comes right after.";
+    // Kit only emails people who click the button in its confirmation email, so the page asks for that first.
+    $("[data-w-conf]").hidden = false;
+    if (C.welcomeEmailActive) $("[data-w-after]").textContent = "Then your welcome email and challenges can reach you.";
     $("[data-inbox-h]").textContent = "Confirm your email.";
     $("[data-inbox]").textContent = "Open the email from Najmah from NextSkill and click \"Confirm my spot.\" " + (C.welcomeEmailActive ? "Once you do, your welcome email will be on its way! " : "") + "If you don't see it, check your spam or promotions folder and mark us as a safe sender so you don't miss future announcements.";
   } else if (real && !C.welcomeEmailActive) $("[data-inbox]").textContent = "Challenge updates will go to the email address you registered with. Mark us as a safe sender so you don't miss future announcements.";
