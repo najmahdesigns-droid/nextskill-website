@@ -517,3 +517,7 @@ html.ticket{overflow:hidden}.ticket :is(.hero,.nav) *{animation-play-state:pause
 .w-tag{color:#F5C04E;font-weight:600;margin-bottom:16px}.w-dest-g p+p{margin-top:16px}.w-dest a{color:#fff}
 .w-rem{background:#fff}.w-rem .wrap{max-width:820px}.w-rem h2{margin-bottom:26px}.w-rem p+p{margin-top:16px}.w-rem .w-big{font:600 clamp(22px,2.3vw,31px)/1.3 var(--head);letter-spacing:-.025em;margin:30px 0 8px}.w-rem .sign{margin-top:26px}
 @media(max-width:900px){.w-dest-g{grid-template-columns:minmax(0,1fr)}}
+/* Thank-you hero: the sky photo fills the whole first screen, cropped to fit and never stretched */
+.w-hero{display:flex;align-items:center;min-height:100vh;min-height:100svh;padding:120px 0 90px;isolation:isolate}
+.w-hero .wrap{width:100%}
+.w-hero .horizon{position:absolute;inset:0;z-index:-1;width:100%;height:100%;margin:0;aspect-ratio:auto;-webkit-mask:none;mask:none;background:linear-gradient(#ffffffb8,#ffffffa6 62%,#ffffff40 86%,#fff0),url(../assets/sky/dawn-wide.webp) 50% 60%/cover no-repeat}
