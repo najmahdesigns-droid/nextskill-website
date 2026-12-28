@@ -521,3 +521,5 @@ html.ticket{overflow:hidden}.ticket :is(.hero,.nav) *{animation-play-state:pause
 .w-hero{display:flex;align-items:center;min-height:100vh;min-height:100svh;padding:120px 0 90px;isolation:isolate}
 .w-hero .wrap{width:100%}
 .w-hero .horizon{position:absolute;inset:0;z-index:-1;width:100%;height:100%;margin:0;aspect-ratio:auto;-webkit-mask:none;mask:none;background:linear-gradient(#ffffffb8,#ffffffa6 62%,#ffffff40 86%,#fff0),url(../assets/sky/dawn-wide.webp) 50% 60%/cover no-repeat}
+.regform.ghl{padding:38px 42px 34px}.regform.ghl iframe{display:block;width:100%;height:760px;border:0;border-radius:0;background:#fff}
+@media(max-width:560px){.regform.ghl{padding:28px 18px 26px}.regform.ghl iframe{height:830px}}
