@@ -61,6 +61,7 @@
       }
       return;
     }
+    if (!NS.launch) { clearInterval(timer); return; } // no date, no countdown
     box.hidden = false;
     var s = Math.max(0, Math.floor((NS.launch - Date.now()) / 1000)), v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
     Object.keys(v).forEach(function (k) {
@@ -97,7 +98,7 @@
     var m = M[i], open = NS.isOpen(m), b = $$(".folder")[i], simulated = i === 0 && !open && NS.phase() === "open", paras, link = $("a.btn", modal), href = "#register", label, title, date = "";
     if (open) { title = m.title || m.month + " is unlocked."; paras = [].concat(m.description, m.previewContent); date = fullDate(m.releaseDate); href = NS.safeUrl(m.url) || "#register"; label = href === "#register" ? "Join the challenge" : m.buttonText || "Open the challenge"; }
     else if (simulated) { title = "January is unlocked."; paras = ["Preview only. Your January title, description and lesson button appear here once you add them in challenges.js."]; label = "Join the challenge"; }
-    else if (m.status === "revealed") { title = m.title; paras = [].concat(m.description); date = m.releaseDate ? "Unlocks " + fullDate(m.releaseDate) : ""; label = "Count me in"; }
+    else if (m.status === "revealed") { title = m.title; paras = [].concat(m.description); date = "Unlocks " + (fullDate(m.releaseDate) || "in " + m.month + " " + m.year); label = "Count me in"; }
     else if (i === 0) { title = "Your first challenge awaits."; date = fullDate(m.releaseDate); paras = ["We're putting together your first collection of AI and tech discoveries, practical lessons, and a hands-on project to kick-start your year.", "Register for free and be among the first to receive the reveal."]; label = "Count me in"; }
     else { title = "Still under wraps."; paras = [m.status === "coming-soon" && m.previewContent ? m.previewContent : "This month's challenge is a surprise. We'll reveal what's inside when the time comes.", "Want to know as soon as it unlocks?"]; label = "Join the challenge"; }
     var told = open || m.status === "revealed" && !simulated;

@@ -1,5 +1,5 @@
 /* ============================================================
-   NEXTSKILL.PH: SITE SETTINGS
+   NEXT SKILL: SITE SETTINGS
    This is the one file to edit for dates, links and switches.
    Everything here is PUBLIC. Never put API keys or tokens in it.
    Monthly folders live in js/challenges.js
@@ -11,8 +11,9 @@ window.NEXTSKILL_CONFIG = {
   previewMode: false,
 
   /* ---------- Launch ---------- */
-  // Date and time with the Philippine offset (+08:00). Only the DATE is final.
-  launchAt: "2027-01-05T09:00:00+08:00",
+  // Empty = no date promised. The site says "January 2027", with no countdown or calendar button.
+  // To bring both back, add a date and time with the Philippine offset: "2027-01-12T09:00:00+08:00"
+  launchAt: "",
   // Shown when the countdown ends but January is not marked "available" yet.
   launchUpdateMessage: "It's launch day. January is getting its final touches, so check back shortly.",
 
@@ -29,14 +30,14 @@ window.NEXTSKILL_CONFIG = {
   registrationSource: "nextskill-2027-landing",
   // Where people go after the backend ACCEPTS the registration.
   confirmationUrl: "welcome.html",
-  // Set to true only once your welcome email automation is switched on.
+  // Set to true once Kit sends a welcome email. The thank-you page then tells people to expect it.
   welcomeEmailActive: false,
 
   /* ---------- Links (empty = hidden on the page) ---------- */
   siteUrl: "https://nextskillph.com",
   privacyPolicyUrl: "privacy.html",
   termsUrl: "",
-  contactUrl: "",            // a page, or "mailto:you@yourdomain.com"
+  contactUrl: "mailto:hello@launchremedy.com",            // a page, or "mailto:you@yourdomain.com"
   portfolioUrl: "",          // shows "Explore my work" in the About section
   socialLinks: [
     // { label: "Instagram", url: "https://..." },
@@ -45,7 +46,7 @@ window.NEXTSKILL_CONFIG = {
   /* ---------- Founder ---------- */
   // Your photo on the passport page. Square works best, about 1000 x 1000px.
   founderPhoto: "assets/najmah.webp",
-  founderPhotoAlt: "Najmah, founder of NextSkill.ph",
+  founderPhotoAlt: "Najmah, founder of Next Skill",
 
   /* ---------- Switches ---------- */
   ticketIntroEnabled: true, // the boarding pass people see first, once per visit. false opens the page directly

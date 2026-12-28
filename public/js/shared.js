@@ -8,13 +8,13 @@
   };
   // Preview-only switches. They are ignored completely when previewMode is false.
   var demo = C.previewMode ? { phase: store.get("pv_phase") || "real", result: store.get("pv_result") || "note" } : { phase: "real", result: "" };
-  var launch = new Date(C.launchAt).getTime();
+  var launch = Date.parse(C.launchAt) || 0; // 0 = no date set
   var openStates = { available: 1, archived: 1 };
 
   function phase() { // "before" | "waiting" (date passed, January not published) | "open"
     if (demo.phase !== "real") return demo.phase;
     if (Date.now() < launch) return "before";
-    return openStates[M[0].status] ? "open" : "waiting";
+    return openStates[M[0].status] ? "open" : launch ? "waiting" : "before";
   }
   function safeUrl(u) { return typeof u === "string" && /^(https?:\/\/|mailto:|tel:|\/|#|[\w.-]+(\/|\.html|$))/i.test(u) && !/^\s*javascript:/i.test(u) ? u : ""; }
 
