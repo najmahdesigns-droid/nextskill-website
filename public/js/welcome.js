@@ -2,8 +2,8 @@
 (function () {
   var NS = window.NS, C = NS.config, $ = function (s) { return document.querySelector(s); };
   var real = NS.store.get("ns_registered") === "yes", preview = !real && C.previewMode;
-  // Anyone can open or bookmark this page. Visitors who haven't signed up in this tab also get a link to join.
-  $("[data-preview-banner]").hidden = !preview; $("[data-w-join]").hidden = real || preview;
+  // Anyone can open or bookmark this page. The first name shows only right after signing up.
+  $("[data-preview-banner]").hidden = !preview;
   var name = (NS.store.get("ns_name") || "").trim(); if (name) $("[data-name]").textContent = ", " + name;
   if (C.confirmEmailRequired && !C.registrationEndpoint) {
     // Kit only emails people who click the button in its confirmation email, so the page asks for that first.
