@@ -530,3 +530,10 @@ html.ticket{overflow:hidden}.ticket :is(.hero,.nav) *{animation-play-state:pause
 .w-step{display:flex;align-items:center;justify-content:center;gap:14px;width:fit-content;max-width:100%;margin:26px auto 0!important;padding-top:24px;border-top:1px solid rgb(0 45 114/.22);color:var(--txt);font-size:clamp(18px,1.5vw,21px)}
 .w-step svg{flex:none;width:30px;fill:none;stroke:#1667C2;stroke-width:1.700;stroke-linejoin:round}
 @media(max-width:560px){.nav-w .nav-pill,.nav-w.small .nav-pill{top:20px}.w-step{text-align:left}}
+
+/* Our mission: the board hangs from the ceiling on steel poles, in a steel frame, and stays still */
+.mission{isolation:isolate}
+.dep{animation:none;box-shadow:0 0 0 7px #B3BAC3,0 0 0 8px #848C97,0 1px 0 rgb(255 255 255/.12) inset,0 14px 22px -4px rgb(0 20 52/.35),0 44px 54px -18px rgb(0 20 52/.42),0 90px 90px -44px rgb(0 20 52/.5)}
+.pole{position:absolute;bottom:calc(100% + 7px);width:16px;height:calc(var(--sec) + 40px);background:linear-gradient(90deg,#78808A,#E9ECEF 34%,#B4BAC2 62%,#6D757F)}
+.pole.l{left:var(--rx)}.pole.r{right:var(--rx)}
+.pole::after{content:"";position:absolute;bottom:0;left:-17px;width:50px;height:12px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#D5DADF,#8A929C)}
