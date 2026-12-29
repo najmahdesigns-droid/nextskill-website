@@ -602,3 +602,8 @@ body.welcome:has(.w-hero) .footer .logo-l{margin:0}body.welcome:has(.w-hero) .fo
 body.welcome:has(.w-hero) .foot-note{margin:4px 0 0}
 body.welcome:has(.w-hero) .foot-legal{display:flex;flex-wrap:wrap;gap:0 26px;margin:0}
 body.welcome:has(.w-hero) .foot-end{width:100%;margin:0;padding-top:14px}
+/* Clouds only, no horizon line, so the logo and heading share one background */
+.w-hero .horizon{background:linear-gradient(#ffffffa6,#ffffffa6 62%,#ffffff40 86%,#fff0),url(../assets/sky/clouds.webp) 50% 50%/cover no-repeat}
+/* Thank-you page footer: logo and copyright only */
+body.welcome:has(.w-hero) :is(.foot-note,.foot-legal){display:none}
+body.welcome:has(.w-hero) .foot-end{width:auto;padding:0;border:0}
