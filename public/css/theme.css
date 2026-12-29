@@ -575,3 +575,10 @@ html.ticket{overflow:hidden}.ticket :is(.hero,.nav) *{animation-play-state:pause
 @media(max-width:1000px){.dep-rows{grid-template-columns:repeat(2,minmax(0,1fr))}.dep-rows span:nth-child(odd){padding-left:0;border-left:0}.dep-rows span:nth-child(n+3){border-top:1px solid rgb(255 255 255/.16)}}
 @media(max-width:760px){.dep h2{font-size:clamp(17px,5.4vw,34px)}.dep-rows span,.dep-rows span:nth-child(n){padding-block:11px 10px}.dep-rows span:nth-child(even){padding-left:14px;padding-right:0}.dep-rows b,.dep-rows span:nth-child(even) b{font-size:17px}.dep-rows i{font-size:14.5px}}
 .mission-end{max-width:1120px}
+
+/* Sign-up: a shorter boarding pass. The form itself is styled in GoHighLevel (Form > Styles > Advanced > Custom CSS). */
+.reg-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(32px,4vw,68px)}
+.stub{padding:15px clamp(20px,2.6vw,36px) 14px}.stub dl{margin-top:9px}
+.regform.ghl{padding:24px clamp(20px,2.6vw,36px) 20px}.regform.ghl iframe{height:425px}.regform.ghl .fine{margin-top:8px}
+@media(max-width:900px){.reg-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.regform.ghl{padding:22px 18px 18px}.regform.ghl iframe{height:715px}}
