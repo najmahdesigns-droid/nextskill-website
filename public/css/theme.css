@@ -537,3 +537,6 @@ html.ticket{overflow:hidden}.ticket :is(.hero,.nav) *{animation-play-state:pause
 .pole{position:absolute;bottom:calc(100% + 7px);width:16px;height:calc(var(--sec) + 40px);background:linear-gradient(90deg,#78808A,#E9ECEF 34%,#B4BAC2 62%,#6D757F)}
 .pole.l{left:var(--rx)}.pole.r{right:var(--rx)}
 .pole::after{content:"";position:absolute;bottom:0;left:-17px;width:50px;height:12px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#D5DADF,#8A929C)}
+
+/* Our approach: centered intro, like "Come as you are" */
+.appr .appr-c h2{font-size:clamp(30px,3.6vw,54px);line-height:1.1}.appr-c .prose{max-width:720px}.appr-c{text-align:center;margin-bottom:clamp(40px,4.4vw,68px)}.appr-c .eyebrow{justify-content:center}.appr-c .prose{margin:26px auto 0}.appr-c p{text-wrap:balance}
