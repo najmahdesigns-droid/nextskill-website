@@ -20,12 +20,11 @@
 window.NEXTSKILL_CHALLENGES = [
   { month: "January",   year: 2027, releaseDate: "", status: "revealed", teaser: "Open the window to reveal",
     eyebrow: "\u2708\uFE0E First destination \u2022 January 2027",
-    title: "Build Your Own AI Command Center",
-    hook: "What if you could build your own second brain?",
+    title: "Build Your Personal Life OS with AI",
+    hook: "",
     description: [
-      "Your notes are scattered across different apps. Your favorite prompts are buried in old conversations. Your saved resources are everywhere.",
-      "This January, we're bringing everything together.",
-      "Learn how to personalize your AI assistant, organize your digital knowledge, and build your own interactive dashboard using AI, even without prior coding experience."
+      "Kick off the year by building your own AI-assisted productivity dashboard. Organize your goals, track your habits, and create a digital second brain while discovering how to turn your ideas into a working web app using AI.",
+      "Start the year with a clear direction, a new technical skill, and your first portfolio-worthy project."
     ],
     illustration: "jan", url: "", buttonText: "", previewContent: "" },
   { month: "February",  year: 2027, releaseDate: "", status: "upcoming", teaser: "Mystery challenge",
