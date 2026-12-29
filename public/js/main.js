@@ -17,6 +17,12 @@
   document.addEventListener("click", function (e) { if (menu.classList.contains("open") && !nav.contains(e.target)) setMenu(false); });
   nav.addEventListener("focusout", function (e) { if (menu.classList.contains("open") && e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false); });
   addEventListener("scroll", function () { nav.classList.toggle("small", scrollY > 90); }, { passive: true });
+  // #top is the nav, which is always in view, so the browser would not move: scroll the page ourselves
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href='#top']:not([data-gate-open])"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); setMenu(false); if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    scrollTo({ top: 0, behavior: NS.calm.matches ? "auto" : "smooth" });
+  });
   var spied = $$("a[href^='#']", menu).map(function (a) { return [a, document.getElementById(a.hash.slice(1))]; });
   function spy() { // underline the section in the middle of the screen
     spied.forEach(function (p) { var r = p[1].getBoundingClientRect(), on = r.top < innerHeight * .5 && r.bottom > innerHeight * .5; if (on) p[0].setAttribute("aria-current", "true"); else p[0].removeAttribute("aria-current"); });
