@@ -34,6 +34,12 @@
   });
   document.querySelectorAll("[data-year]").forEach(function (y) { y.textContent = Math.max(2027, new Date().getFullYear()); });
 
+  // Back to top, on every page: #top is the nav, which is always in view, so the browser would not move by itself
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href='#top']:not([data-gate-open])"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+
   // Things that appear as you scroll
   var seen = document.querySelectorAll(".reveal,.pile,.takeoff");
   if ("IntersectionObserver" in window) {
