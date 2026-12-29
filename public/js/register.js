@@ -1,7 +1,20 @@
 /* Registration form: checks the fields, then hands them to your secure backend.
    Success is shown ONLY when the backend answers { "ok": true }. */
 (function () {
-  var NS = window.NS, C = NS.config, form = document.getElementById("reg-form"), btn = form.querySelector("[type=submit]"), label = btn.querySelector("[data-label]"), msg = form.querySelector("[data-form-msg]"), labelText = label.textContent, started = Date.now(), busy = false;
+  var NS = window.NS, C = NS.config, form = document.getElementById("reg-form");
+  if (C.ghlFormId && !C.previewMode) return embedGhl();
+
+  /* GoHighLevel form: takes the place of the site's own fields. GoHighLevel saves the contact,
+     sends the welcome email and opens the thank-you page (Form > Settings > On Submit). */
+  function embedGhl() {
+    var box = document.createElement("div"), f = document.createElement("iframe"), s = document.createElement("script"), fine = form.querySelector(".fine");
+    box.className = "regform ghl"; f.id = "inline-" + C.ghlFormId; f.title = "NextSkill 2027 registration form"; f.src = "https://api.leadconnectorhq.com/widget/form/" + encodeURIComponent(C.ghlFormId);
+    var d = { layout: '{"id":"INLINE"}', triggerType: "alwaysShow", triggerValue: "", activationType: "alwaysActivated", activationValue: "", deactivationType: "neverDeactivate", deactivationValue: "", formName: "NextSkill 2027 Registration", layoutIframeId: f.id, formId: C.ghlFormId };
+    Object.keys(d).forEach(function (k) { f.dataset[k] = d[k]; });
+    box.append(f, fine); form.replaceWith(box); s.src = "https://link.msgsndr.com/js/form_embed.js"; document.body.append(s);
+  }
+
+  var btn = form.querySelector("[type=submit]"), label = btn.querySelector("[data-label]"), msg = form.querySelector("[data-form-msg]"), labelText = label.textContent, started = Date.now(), busy = false;
   var UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
   // Remember where the visitor came from for this visit
@@ -57,7 +70,7 @@
   /* The submission adapter. Swap this one function to use a different backend.
      Must resolve to { ok: true } or { ok: false, code: "..." } and never throw. */
   function submitRegistration(data) {
-    if (C.previewMode && !C.registrationEndpoint) return new Promise(function (r) { setTimeout(function () { r({ ok: false, code: NS.demo.result === "error" ? "server" : "preview" }); }, 900); });
+    if (C.previewMode) return new Promise(function (r) { setTimeout(function () { r({ ok: false, code: NS.demo.result === "error" ? "server" : "preview" }); }, 900); });
     if (!C.registrationEndpoint && C.kitFormId) return sendToKit(data);
     if (!C.registrationEndpoint) return Promise.resolve({ ok: false, code: "closed" });
     var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 15000);
@@ -103,6 +116,6 @@
     NS.store.set("ns_name", form.elements.first_name.value.trim().slice(0, 40)); form.reset();
     if (NS.store.set("ns_registered", "yes")) { location.href = C.confirmationUrl; return; }
     var d = document.querySelector("[data-done]"), h = document.createElement("h3"), p = document.createElement("p"); // browser storage is blocked: confirm right here
-    h.textContent = "You're officially on board!"; p.textContent = (C.confirmEmailRequired && !C.registrationEndpoint ? "Now check your email and confirm your spot. " : "Your registration is complete. ") + "Our first challenge unlocks in January 2027."; d.append(h, p); form.hidden = true; d.hidden = false; d.focus();
+    h.textContent = "You're officially on board!"; p.textContent = (C.confirmEmailRequired && !C.registrationEndpoint && C.kitFormId ? "Now check your email and confirm your spot. " : "Your registration is complete. ") + "Our first challenge unlocks in January 2027."; d.append(h, p); form.hidden = true; d.hidden = false; d.focus();
   }
 })();

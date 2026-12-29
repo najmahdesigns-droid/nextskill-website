@@ -18,20 +18,23 @@ window.NEXTSKILL_CONFIG = {
   launchUpdateMessage: "It's launch day. January is getting its final touches, so check back shortly.",
 
   /* ---------- Registration ---------- */
+  // GoHighLevel form "NextSkill 2027 Registration" (LaunchRx sub-account). While this is filled in, the live site
+  // shows that form and the Kit settings below are ignored. Edit its fields in GoHighLevel > Sites > Forms.
+  ghlFormId: "1pdxXOccyHNcVZ0SjW85",
   // Kit (kit.com). The number of the form that collects sign-ups: "NextSkill 2027 Registration".
   // It is public by design, not a password. Empty = the live form says registration isn't open yet.
   kitFormId: "10395001",
   // Keep the same as Kit: Form > Settings > Confirmation email.
   // true  = people must tap a button in Kit's email before they're on the list
   // false = "Auto-confirm new subscribers" is ticked in Kit
-  confirmEmailRequired: true,
-  // Only if you move to your own backend later (GoHighLevel, see docs). When filled in, it replaces Kit.
+  confirmEmailRequired: false,
+  // Not used. Your own backend for the site's built-in form, if you ever want one (see docs).
   registrationEndpoint: "",
   registrationSource: "nextskill-2027-landing",
   // Where people go after the backend ACCEPTS the registration.
   confirmationUrl: "welcome.html",
-  // Set to true once Kit sends a welcome email. The thank-you page then tells people to expect it.
-  welcomeEmailActive: false,
+  // true = the GoHighLevel workflow "NextSkill 2027 - Welcome email" is published. The thank-you page then tells people to expect it.
+  welcomeEmailActive: true,
 
   /* ---------- Links (empty = hidden on the page) ---------- */
   siteUrl: "https://nextskillph.com",

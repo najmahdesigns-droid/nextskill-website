@@ -3,7 +3,7 @@
   var NS = window.NS, C = NS.config, M = NS.months, ART = window.NEXTSKILL_ART;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var hover = matchMedia("(hover:hover) and (pointer:fine)");
-  var focusForm = function () { setTimeout(function () { $("#first_name").focus({ preventScroll: true }); }, NS.calm.matches ? 0 : 700); };
+  var focusForm = function () { setTimeout(function () { var n = $("#first_name"); if (n) n.focus({ preventScroll: true }); }, NS.calm.matches ? 0 : 700); };
 
   /* ---------- Navigation ---------- */
   var nav = $(".nav"), menu = $("#menu"), burger = $(".burger");
@@ -132,7 +132,7 @@
 
   /* ---------- The boarding pass fills in your name as you type ---------- */
   var pax = $("[data-pax]"), nameBox = $("#first_name");
-  nameBox.addEventListener("input", function () { pax.textContent = nameBox.value.trim().slice(0, 22) || "You"; });
+  if (nameBox) nameBox.addEventListener("input", function () { pax.textContent = nameBox.value.trim().slice(0, 22) || "You"; });
 
   /* ---------- Late join card: off while January is being promoted ---------- */
   if (C.lateJoinCardEnabled) $("[data-late-join]").hidden = false;
