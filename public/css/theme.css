@@ -553,3 +553,10 @@ html.ticket{overflow:hidden}.ticket :is(.hero,.nav) *{animation-play-state:pause
 .final .prose{max-width:900px}
 @media(min-width:900px){.final h2.huge .ln{display:inline}}
 .final h2.huge .ln{text-wrap:wrap}
+
+/* Our mission: a lit yellow airport sign across the top of the board */
+.dep{--px:clamp(24px,3.6vw,54px);padding-top:0}
+.dep-sign{display:flex;align-items:center;gap:clamp(14px,1.5vw,22px);margin:0 calc(var(--px)*-1) clamp(30px,3.2vw,48px);padding:clamp(14px,1.35vw,20px) var(--px);border-radius:7px 7px 0 0;color:#0B0B0B;background:radial-gradient(ellipse 60% 170% at 42% 40%,#FFF36B,#FFE21F 52%,#FFCF00);border-bottom:7px solid #0A1222;box-shadow:inset 0 0 26px rgb(255 160 0/.4)}
+.dep-sign p{font:600 clamp(28px,3.5vw,52px)/1.1 var(--head);letter-spacing:-.025em}
+.dep-ico{display:grid;place-items:center;flex:none;width:clamp(46px,4.9vw,72px);aspect-ratio:1;border-radius:50%;background:#0B0B0B}.dep-ico svg{width:64%;fill:#fff;translate:0 -4%}
+@media(max-width:760px){.dep{--px:18px}}
