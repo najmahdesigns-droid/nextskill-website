@@ -523,3 +523,10 @@ html.ticket{overflow:hidden}.ticket :is(.hero,.nav) *{animation-play-state:pause
 .w-hero .horizon{position:absolute;inset:0;z-index:-1;width:100%;height:100%;margin:0;aspect-ratio:auto;-webkit-mask:none;mask:none;background:linear-gradient(#ffffffb8,#ffffffa6 62%,#ffffff40 86%,#fff0),url(../assets/sky/dawn-wide.webp) 50% 60%/cover no-repeat}
 .regform.ghl{padding:38px 42px 34px}.regform.ghl iframe{display:block;width:100%;height:760px;border:0;border-radius:0;background:#fff}
 @media(max-width:560px){.regform.ghl{padding:28px 18px 26px}.regform.ghl iframe{height:830px}}
+
+/* Thank-you and privacy pages: the logo sits on the page itself, no box */
+.nav-w{position:absolute;top:auto;left:0;right:0}
+.nav-w .nav-pill,.nav-w.small .nav-pill{top:26px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.w-step{display:flex;align-items:center;justify-content:center;gap:14px;width:fit-content;max-width:100%;margin:26px auto 0!important;padding-top:24px;border-top:1px solid rgb(0 45 114/.22);color:var(--txt);font-size:clamp(18px,1.5vw,21px)}
+.w-step svg{flex:none;width:30px;fill:none;stroke:#1667C2;stroke-width:1.700;stroke-linejoin:round}
+@media(max-width:560px){.nav-w .nav-pill,.nav-w.small .nav-pill{top:20px}.w-step{text-align:left}}
