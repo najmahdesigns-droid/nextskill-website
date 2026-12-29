@@ -1,5 +1,7 @@
 /* Helpers used by both pages */
 (function () {
+  // Only the home page has the opening ticket. Every other page must scroll straight away.
+  if (!document.querySelector("[data-gate]")) document.documentElement.classList.remove("ticket");
   var C = window.NEXTSKILL_CONFIG, M = window.NEXTSKILL_CHALLENGES;
   var store = {
     get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
