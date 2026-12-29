@@ -549,3 +549,7 @@ html.ticket{overflow:hidden}.ticket :is(.hero,.nav) *{animation-play-state:pause
 /* Challenge board intro: wider on larger screens, fewer short lines */
 .board-head .prose{max-width:900px}
 @media(min-width:900px){.board-head h2 .ln{display:inline}.board-head .lead br{display:none}}
+/* Closing section: the same wider treatment */
+.final .prose{max-width:900px}
+@media(min-width:900px){.final h2.huge .ln{display:inline}}
+.final h2.huge .ln{text-wrap:wrap}
