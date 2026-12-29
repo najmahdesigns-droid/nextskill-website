@@ -560,3 +560,18 @@ html.ticket{overflow:hidden}.ticket :is(.hero,.nav) *{animation-play-state:pause
 .dep-sign p{font:600 clamp(28px,3.5vw,52px)/1.1 var(--head);letter-spacing:-.025em}
 .dep-ico{display:grid;place-items:center;flex:none;width:clamp(46px,4.9vw,72px);aspect-ratio:1;border-radius:50%;background:#0B0B0B}.dep-ico svg{width:64%;fill:#fff;translate:0 -4%}
 @media(max-width:760px){.dep{--px:18px}}
+
+/* Our mission: a shorter board. The four outcomes sit side by side instead of stacked. */
+.dep{padding-bottom:clamp(20px,1.9vw,28px)}
+.dep-sign{padding-block:clamp(9px,.8vw,12px);margin-bottom:clamp(20px,2vw,30px);border-bottom-width:5px}
+.dep-sign p{font-size:clamp(24px,2.4vw,36px)}.dep-ico{width:clamp(38px,3.3vw,50px)}
+.dep h2{font-size:clamp(19px,2.7vw,40px);gap:clamp(6px,.6vw,9px)}
+.dep-copy{margin-top:clamp(18px,1.9vw,28px);line-height:1.55}
+.dep-rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(18px,1.9vw,28px);border-top:1px solid rgb(255 255 255/.16)}
+.dep-rows span,.dep-rows span:nth-child(n){display:block;padding:14px 16px 13px;border:0;border-left:1px solid rgb(255 255 255/.16)}
+.dep-rows span:first-child{padding-left:0;border-left:0}
+.dep-rows i{display:block;font-size:15px;line-height:1.35}.dep-rows b,.dep-rows span:nth-child(even) b{display:block;margin-top:4px;font-size:clamp(18px,1.55vw,23px);line-height:1.2}
+.dep-foot{margin-top:clamp(14px,1.4vw,20px)}
+@media(max-width:1000px){.dep-rows{grid-template-columns:repeat(2,minmax(0,1fr))}.dep-rows span:nth-child(odd){padding-left:0;border-left:0}.dep-rows span:nth-child(n+3){border-top:1px solid rgb(255 255 255/.16)}}
+@media(max-width:760px){.dep h2{font-size:clamp(17px,5.4vw,34px)}.dep-rows span,.dep-rows span:nth-child(n){padding-block:11px 10px}.dep-rows span:nth-child(even){padding-left:14px;padding-right:0}.dep-rows b,.dep-rows span:nth-child(even) b{font-size:17px}.dep-rows i{font-size:14.5px}}
+.mission-end{max-width:1120px}
