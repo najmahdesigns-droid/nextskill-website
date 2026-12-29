@@ -540,3 +540,8 @@ html.ticket{overflow:hidden}.ticket :is(.hero,.nav) *{animation-play-state:pause
 
 /* Our approach: centered intro, like "Come as you are" */
 .appr .appr-c h2{font-size:clamp(30px,3.6vw,54px);line-height:1.1}.appr-c .prose{max-width:720px}.appr-c{text-align:center;margin-bottom:clamp(40px,4.4vw,68px)}.appr-c .eyebrow{justify-content:center}.appr-c .prose{margin:26px auto 0}.appr-c p{text-wrap:balance}
+
+/* One size for every section heading, 54px at most. The hero keeps its own size. */
+.appr h2,.board-head h2,.trans h2,.about h2,.reg h2,.final h2.huge{font-size:clamp(30px,3.6vw,54px);line-height:1.1;letter-spacing:-.035em}
+.legal h1{font-size:clamp(34px,3.6vw,54px)}
+.appr-end{font-size:clamp(17px,1.35vw,20px);line-height:1.35;letter-spacing:-.018em}
