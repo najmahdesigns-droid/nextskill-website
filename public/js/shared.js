@@ -58,4 +58,17 @@
   window.NS = { config: C, months: M, store: store, demo: demo, launch: launch, phase: phase, safeUrl: safeUrl, isOpen: function (m) { return !!openStates[m.status]; },
     calm: matchMedia("(prefers-reduced-motion: reduce)") };
   window.NEXTSKILL_READY = true;
+
+  // Visitor counts (Vercel Web Analytics, no cookies). Live address only. /welcome opens only after a sign-up,
+  // so sign-up rate = visitors to /welcome divided by visitors to the home page.
+  if (!C.previewMode && /^(www\.)?nextskillph\.com$/.test(location.hostname)) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    // Never send anything typed into the form: keep only campaign tags from the address
+    window.va("beforeSend", function (e) {
+      var u = new URL(e.url), keep = new URLSearchParams();
+      u.searchParams.forEach(function (v, k) { if (/^utm_(source|medium|campaign|content|term)$/.test(k)) keep.set(k, v); });
+      u.search = keep.toString(); e.url = u.href; return e;
+    });
+    var va = document.createElement("script"); va.defer = true; va.src = "/_vercel/insights/script.js"; document.head.appendChild(va);
+  }
 })();
